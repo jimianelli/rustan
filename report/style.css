@@ -1,0 +1,31 @@
+:root { --ink:#14283a; --teal:#006c71; --subtle:#e1eef1; --rust:#ae471e; }
+body { background:#f1f6f8; color:var(--ink); }
+main.content {max-width: 53rem; margin:0 auto 4rem; width:100%; min-width:0; line-height:1.6;}
+h2 {letter-spacing:-.025em; line-height:1.2; margin-top:2.4rem;}
+a {color:#065e68; text-underline-offset:.16em;}
+.intro {background:linear-gradient(120deg,#102737,#153c50 75%,#215a63);border-radius:1rem;
+  font-size:1.13rem;padding:clamp(1.1rem,4vw,2.4rem);color:#edf6f9;}
+.intro h1 {color:white;letter-spacing:-.042em;line-height:1.05;font-size:clamp(2rem,6vw,3.45rem);margin:.55rem 0 1.15rem;}
+.intro p:last-child {margin:0}
+.kicker {letter-spacing:.10em;font-size:.8rem;text-transform:uppercase;font-weight:700;color:#ffd3a4;}
+.intro strong {color:#ffd3a4;}
+.navline p {display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-weight:650;font-size:.94rem;margin:1.1rem 0;}
+figure img, .cell-output-display img {border-radius:.65rem;}
+figcaption,.figure-caption {color:#455f6e; font-size:.94rem;}
+.gt_table {font-variant-numeric:tabular-nums;}
+.cell-output-display {overflow-x:auto;}
+math[display="block"] {overflow-x:auto;padding:.35rem 0;max-width:100%;}
+.callout {background:white;}
+@media (max-width:600px) {
+  body {font-size:1rem;}
+  .intro {font-size:1rem;}
+  main.content {padding:0 .25rem;}
+  .gt_table {font-size:.8rem!important;}
+  .gt_table th,.gt_table td {padding:.24rem!important;}
+}
+main.content { padding-top: .8rem; }
+@media (max-width: 460px) {
+ math[display="block"] {font-size:.85rem;}
+ .gt_table th,.gt_table td {padding:.18rem!important;}
+ .gt_table {font-size:.77rem!important;}
+}
