@@ -1,0 +1,70 @@
+## What happened in 1,000 simulations? {#simulations}
+
+```{r}
+#| include: false
+source("simulations.R")
+```
+
+We simulated **1,000 surveys and 1,000 scallop growth studies**. Every method saw the same data and started at the same four points within each replicate. The survey grid, habitat, effort and scallop neighborhood design stayed fixed. We drew new spatial effects and Poisson counts for each survey and new growth observations for each scallop study.
+
+**What changed with sparsity?** Sparse Rust cut the median time for a four-chain fit by a factor of **`r sim_ratio("car")` for surveys** and **`r sim_ratio("neighbor")` for scallops**. Every matched dense and sparse Rust draw file had the same SHA-256 digest. The two layouts therefore gave identical estimates, intervals and convergence decisions.
+
+**What was hard to estimate?** All four samplers passed every survey fit, yet each estimated neighbor dependence at about 0.608 on average when the true value was 0.70. The 95% intervals still covered the truth in 94.8% to 95.1% of surveys. In the scallop study, the estimated crowding effect was about 0.018 mm closer to zero than the true −0.85 mm. Coverage ranged from 92.6% to 93.2%. Changing samplers had little effect on these patterns. Convergence tells us the chains explored the fitted model consistently. It cannot guarantee an unbiased estimate.
+
+```{r}
+#| label: fig-coverage
+#| fig-width: 8.5
+#| fig-height: 6
+#| fig-cap: "Coverage over 1,000 datasets for each model. The dashed line marks 95%. Each symbol uses all completed fits. Dense and sparse Rust have identical values."
+#| fig-alt: "Coverage of equal-tailed posterior intervals by effect and sampler, compared with the nominal 95 percent level."
+cov_plot()
+```
+
+**Reading the tables.** Bias is the average posterior mean minus the true value. RMSE is the square root of the average squared error of that estimate. Both use the units of the parameter. Coverage counts how often the central 95% interval includes the truth. Width is its average upper limit minus lower limit. At 95% coverage, 1,000 independent datasets give a Monte Carlo standard error of about 0.69 percentage points.
+
+### Survey counts {#sim-car}
+
+```{r}
+sim_model("car")
+```
+
+```{r}
+sim_accuracy("car")
+```
+
+### Scallop growth {#sim-neighbor}
+
+```{r}
+sim_model("neighbor")
+```
+
+```{r}
+sim_accuracy("neighbor")
+```
+
+### Convergence and timing {#sim-diagnostics}
+
+Each sampler completed four chains per dataset with 1,000 warmup iterations and 1,500 retained draws per chain. Passing required rank-normalized split R̂ below 1.01 and bulk and tail ESS of at least 400 for every reported effect, zero divergences, zero depth-limit hits and E-BFMI above 0.3 in each chain. These repeated checks cover the four survey effects and six growth effects. The original single-survey check below also covers 225 cell rates.
+
+```{r}
+#| tbl-cap: "Number of fits that missed each threshold out of 1,000. A fit can miss multiple thresholds."
+perf |> arrange(model,match(method,names(method_names))) |>
+  transmute(Model=models[model],Sampler=method_names[method],Rhat=high_rhat,
+            ESS=low_ess,Energy=energy,Divergence=divergences,Depth=depth) |>
+  group_by(Model) |> styled("simfails") |> cols_label(Rhat="R̂")
+```
+
+Times sum the four serial chains per fit and include reading inputs, warmup, sampling and writing draws. Total hours sum those fit times over replicates. These totals overlap because up to 12 datasets ran concurrently. Method order rotated across chains and datasets. The pilot used two workers. Compare methods within this experiment because background load differs from the single-dataset run.
+
+::: {.callout-note collapse="true"}
+## Accuracy restricted to datasets where every method passed
+
+This leaves `r unique(perf$common[perf$model=="car"])` surveys and `r unique(perf$common[perf$model=="neighbor"])` scallop datasets. The main tables include all completed fits, including those flagged for review.
+
+```{r}
+sim_accuracy("car","Common")
+sim_accuracy("neighbor","Common")
+```
+:::
+
+[Accuracy CSV](https://github.com/jimianelli/rustan/blob/main/results/sim-accuracy.csv) · [Timing and convergence CSV](https://github.com/jimianelli/rustan/blob/main/results/sim-performance.csv) · [Fit diagnostics](https://github.com/jimianelli/rustan/blob/main/results/sim-fits.csv) · [Individual estimates and intervals](https://github.com/jimianelli/rustan/raw/main/results/sim-estimates.csv.gz)

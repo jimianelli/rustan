@@ -8,3 +8,4 @@
 report/index.html
 report/index_files/
 report/*_cache/
+__pycache__/

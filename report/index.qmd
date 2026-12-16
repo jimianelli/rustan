@@ -33,7 +33,7 @@ The same Rust sampler ran **`r ratio("car")` faster** for survey counts and **`r
 :::
 
 ::: {.navline}
-[Survey counts](#car) [Scallop growth](#neighbor) [Diagnostics](#diagnostics) [Reproduce](#reproduce) [GitHub ↗](https://github.com/jimianelli/rustan)
+[1,000 simulations](#simulations) [Survey counts](#car) [Scallop growth](#neighbor) [Diagnostics](#diagnostics) [Reproduce](#reproduce) [GitHub ↗](https://github.com/jimianelli/rustan)
 :::
 
 In both examples, nearby locations can influence one another. Most pairs are too far apart to interact under these models. A dense calculation checks every pair. A sparse calculation uses a list of the pairs that can matter. Hamiltonian Monte Carlo repeats this calculation thousands of times as it explores plausible parameter values.
@@ -47,7 +47,9 @@ In both examples, nearby locations can influence one another. Most pairs are too
 timing_plot()
 ```
 
-**What did the comparison show?** Keeping only the active pairs saved time in both problems. For the survey, the dense calculation repeatedly multiplied by zeros. For scallops, even the dense calculation skipped costly exponentials for distant patches, leaving less work to remove. The timings describe one computer and one simulated dataset per model. They tell us about computation. Estimating bias or interval coverage would require repeated simulated datasets.
+**What did the comparison show?** Keeping only the active pairs saved time in both problems. For the survey, the dense calculation repeatedly multiplied by zeros. For scallops, even the dense calculation skipped costly exponentials for distant patches, leaving less work to remove. The timings describe one computer and one simulated dataset per model. They tell us about computation. The repeated experiment below checks accuracy and coverage.
+
+{{< include _simulations.qmd >}}
 
 {{< include car.md >}}
 
