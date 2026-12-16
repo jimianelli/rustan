@@ -1,0 +1,7 @@
+name,initial
+growth_shift10,0
+size_slope10,0
+crowding10,-5
+log_power10,0
+log_decay10,0
+log_sd_ratio20,0

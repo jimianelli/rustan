@@ -1,0 +1,10 @@
+/target/
+/build/
+*.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+.quarto/
+report/index.html
+report/index_files/
+report/*_cache/

@@ -1,0 +1,13 @@
+[package]
+name = "rustan"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Sparse Hamiltonian sampling comparisons for two fisheries models"
+
+[features]
+external-kernel = []
+
+[dependencies]
+nuts-rs = { version = "=0.19.1", default-features = false }
+serde_json = { version = "1", features = ["float_roundtrip"] }
